@@ -28,3 +28,10 @@ Both functions start with a non-zero initial value (CRC-32 starts at 0, Adler-32
 - `adler32_stream(fileobj, chunk_size=65536) -> int`
 
 Both raise `ValueError` if `chunk_size` is not a positive integer.
+
+## Design notes
+
+The window stores values eagerly rather than keeping running aggregates. Running
+sums drift with floating point over long streams, and recomputing from a small
+buffer is cheap enough that the drift is not worth the speed.
+
